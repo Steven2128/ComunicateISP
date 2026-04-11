@@ -20,12 +20,15 @@ def _get_fernet() -> Fernet:
 # ── JWT ───────────────────────────────────────────────────────────────────────
 
 
-def create_jwt(empresa_id: UUID, user_id: UUID, role: str) -> str:
-    """Genera un JWT firmado con los claims requeridos por el sistema."""
+def create_jwt(empresa_id: UUID | None, user_id: UUID, role: str) -> str:
+    """
+    Genera un JWT firmado con los claims requeridos por el sistema.
+    empresa_id puede ser None para usuarios superadmin sin empresa asignada.
+    """
     expire = datetime.now(timezone.utc) + timedelta(minutes=settings.JWT_EXPIRATION_MINUTES)
     payload: dict[str, Any] = {
         "sub": str(user_id),
-        "empresa_id": str(empresa_id),
+        "empresa_id": str(empresa_id) if empresa_id else None,
         "role": role,
         "exp": expire,
     }

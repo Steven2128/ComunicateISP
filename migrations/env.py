@@ -13,6 +13,7 @@ import app.models.empresa          # noqa: F401
 import app.models.nodo             # noqa: F401
 import app.models.olt_config       # noqa: F401
 import app.models.onu_provisionada  # noqa: F401
+import app.models.usuario          # noqa: F401
 
 config = context.config
 
