@@ -55,6 +55,21 @@ async def get_empresa_id(
         )
 
 
+async def require_superadmin(
+    current_user: dict = Depends(get_current_user),
+) -> dict:
+    """
+    Dependencia para endpoints exclusivos de superadmin.
+    Lanza 403 si el rol del token no es 'superadmin'.
+    """
+    if current_user.get("role") != "superadmin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Solo superadmin puede realizar esta acción",
+        )
+    return current_user
+
+
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
     """
     Provee una sesión async de SQLAlchemy.
