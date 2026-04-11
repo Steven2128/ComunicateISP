@@ -18,9 +18,8 @@ env/
 .env.local
 .env.*.local
 
-# Alembic
-migrations/versions/*.py
-!migrations/versions/.gitkeep
+# Alembic (los archivos de versión SÍ deben estar en git)
+migrations/__pycache__/
 
 # Testing
 .pytest_cache/
