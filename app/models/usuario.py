@@ -14,7 +14,7 @@ class UsuarioRol(str, enum.Enum):
     OPERADOR = "operador"
 
 
-usuario_rol_enum = sa.Enum(UsuarioRol, name="usuario_rol", native_enum=True)
+usuario_rol_enum = sa.Enum(UsuarioRol, name="usuario_rol", native_enum=True, values_callable=lambda obj: [e.value for e in obj])
 
 
 class Usuario(Base):
@@ -67,6 +67,5 @@ class Usuario(Base):
     __table_args__ = (
         # username único dentro de la misma empresa
         sa.UniqueConstraint("empresa_id", "username", name="uq_usuarios_empresa_username"),
-        sa.Index("ix_usuarios_empresa_id", "empresa_id"),
         sa.Index("ix_usuarios_email", "email"),
     )

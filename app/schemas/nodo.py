@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.models.base import NodoTipo
 
@@ -55,3 +55,9 @@ class NodoResponse(BaseModel):
     updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+    @field_validator("ip_gestion", mode="before")
+    @classmethod
+    def coerce_ip_to_str(cls, v: object) -> str:
+        """asyncpg retorna IPv4Address/IPv6Address para columnas INET — convertir a str."""
+        return str(v)

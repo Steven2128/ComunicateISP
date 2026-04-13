@@ -31,9 +31,9 @@ class NodoTipo(str, enum.Enum):
 
 
 # Tipos SQLAlchemy enlazados a los ENUMs nativos de PostgreSQL
-olt_marca_enum = sa.Enum(OltMarca, name="olt_marca", native_enum=True)
-onu_estado_enum = sa.Enum(OnuEstado, name="onu_estado", native_enum=True)
-nodo_tipo_enum = sa.Enum(NodoTipo, name="nodo_tipo", native_enum=True)
+olt_marca_enum = sa.Enum(OltMarca, name="olt_marca", native_enum=True, values_callable=lambda obj: [e.value for e in obj])
+onu_estado_enum = sa.Enum(OnuEstado, name="onu_estado", native_enum=True, values_callable=lambda obj: [e.value for e in obj])
+nodo_tipo_enum = sa.Enum(NodoTipo, name="nodo_tipo", native_enum=True, values_callable=lambda obj: [e.value for e in obj])
 
 
 # ── Base declarativa ──────────────────────────────────────────────────────────
