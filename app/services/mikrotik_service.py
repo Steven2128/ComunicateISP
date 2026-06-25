@@ -1,6 +1,5 @@
 from uuid import UUID
 
-import sqlalchemy as sa
 from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 

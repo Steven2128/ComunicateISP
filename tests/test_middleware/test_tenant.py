@@ -10,13 +10,11 @@ Verifican que:
 
 import uuid
 
-import pytest
 import pytest_asyncio
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.empresa import Empresa
-
 
 # ── Fixture: inserta las dos empresas en la sesión de prueba ──────────────────
 

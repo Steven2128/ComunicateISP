@@ -2,7 +2,6 @@ import uuid
 from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-import re
 
 
 class EmpresaCreate(BaseModel):

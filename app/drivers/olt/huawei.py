@@ -1,10 +1,9 @@
 import asyncio
 import re
-from typing import Optional
 
 import asyncssh
 
-from app.core.exceptions import OLTConnectionError, OLTDriverError, ONUNotFoundError
+from app.core.exceptions import OLTConnectionError
 from app.drivers.olt.base import AutorizarONUParams, OLTConnectionConfig, OLTDriver, ONUInfo
 from app.models.base import OnuEstado
 
@@ -52,8 +51,8 @@ class HuaweiDriver(OLTDriver):
 
     def __init__(self, config: OLTConnectionConfig) -> None:
         super().__init__(config)
-        self._conn: Optional[asyncssh.SSHClientConnection] = None
-        self._process: Optional[asyncssh.SSHClientProcess] = None  # type: ignore[type-arg]
+        self._conn: asyncssh.SSHClientConnection | None = None
+        self._process: asyncssh.SSHClientProcess | None = None  # type: ignore[type-arg]
 
     async def conectar(self) -> None:
         try:
@@ -159,8 +158,8 @@ class HuaweiDriver(OLTDriver):
     async def listar_onus(
         self,
         frame: int = 0,
-        slot: Optional[int] = None,
-        pon_port: Optional[int] = None,
+        slot: int | None = None,
+        pon_port: int | None = None,
     ) -> list[ONUInfo]:
         if slot is not None and pon_port is not None:
             cmd = f"display ont info {frame} {slot} {pon_port} all"
@@ -197,12 +196,12 @@ class HuaweiDriver(OLTDriver):
                     buffer += chunk
                     if pattern.search(buffer):
                         break
-        except TimeoutError:
+        except TimeoutError as err:
             raise OLTConnectionError(
                 f"Timeout esperando respuesta del equipo (patrón: {pattern.pattern})",
                 brand="huawei",
                 host=self._config.host,
-            )
+            ) from err
         return buffer
 
     # ── Parsers de salida CLI ─────────────────────────────────────────────────
@@ -233,8 +232,8 @@ class HuaweiDriver(OLTDriver):
         """Parsea la salida combinada de 'display ont info' y 'display ont optical-info'."""
         serial = ""
         estado = OnuEstado.OFFLINE
-        rx_dbm: Optional[float] = None
-        tx_dbm: Optional[float] = None
+        rx_dbm: float | None = None
+        tx_dbm: float | None = None
 
         sn_match = re.search(r"Serial number\s*:\s*(\S+)", info_output, re.IGNORECASE)
         if sn_match:

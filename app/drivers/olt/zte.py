@@ -1,10 +1,9 @@
 import asyncio
 import re
-from typing import Optional
 
 import asyncssh
 
-from app.core.exceptions import OLTConnectionError, OLTDriverError
+from app.core.exceptions import OLTConnectionError
 from app.drivers.olt.base import AutorizarONUParams, OLTConnectionConfig, OLTDriver, ONUInfo
 from app.models.base import OnuEstado
 
@@ -38,8 +37,8 @@ class ZTEDriver(OLTDriver):
 
     def __init__(self, config: OLTConnectionConfig) -> None:
         super().__init__(config)
-        self._conn: Optional[asyncssh.SSHClientConnection] = None
-        self._process: Optional[asyncssh.SSHClientProcess] = None  # type: ignore[type-arg]
+        self._conn: asyncssh.SSHClientConnection | None = None
+        self._process: asyncssh.SSHClientProcess | None = None  # type: ignore[type-arg]
 
     async def conectar(self) -> None:
         try:
@@ -144,8 +143,8 @@ class ZTEDriver(OLTDriver):
     async def listar_onus(
         self,
         frame: int = 0,
-        slot: Optional[int] = None,
-        pon_port: Optional[int] = None,
+        slot: int | None = None,
+        pon_port: int | None = None,
     ) -> list[ONUInfo]:
         if slot is not None and pon_port is not None:
             cmd = f"show gpon onu state gpon-olt_{frame}/{slot}/{pon_port}"
@@ -176,12 +175,12 @@ class ZTEDriver(OLTDriver):
                     buffer += chunk
                     if pattern.search(buffer):
                         break
-        except TimeoutError:
+        except TimeoutError as err:
             raise OLTConnectionError(
-                f"Timeout esperando respuesta del equipo",
+                "Timeout esperando respuesta del equipo",
                 brand="zte",
                 host=self._config.host,
-            )
+            ) from err
         return buffer
 
     def _parse_next_onu_id(self, output: str) -> int:
@@ -202,8 +201,8 @@ class ZTEDriver(OLTDriver):
     ) -> ONUInfo:
         serial = ""
         estado = OnuEstado.OFFLINE
-        rx_dbm: Optional[float] = None
-        tx_dbm: Optional[float] = None
+        rx_dbm: float | None = None
+        tx_dbm: float | None = None
 
         sn_m = re.search(r"Serial Number\s*:\s*(\S+)", info_output, re.IGNORECASE)
         if sn_m:

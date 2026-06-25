@@ -3,20 +3,19 @@ from uuid import UUID
 
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import DeclarativeBase, declared_attr, Mapped, mapped_column
-
+from sqlalchemy.orm import DeclarativeBase, Mapped, declared_attr, mapped_column
 
 # ── Enums Python (espejo de los tipos nativos PostgreSQL) ─────────────────────
 
 
-class OltMarca(str, enum.Enum):
+class OltMarca(enum.StrEnum):
     HUAWEI = "huawei"
     ZTE = "zte"
     FIBERHOME = "fiberhome"
     CDATA = "cdata"
 
 
-class OnuEstado(str, enum.Enum):
+class OnuEstado(enum.StrEnum):
     DESCUBIERTA = "descubierta"
     AUTORIZADA = "autorizada"
     DESAUTORIZADA = "desautorizada"
@@ -24,7 +23,7 @@ class OnuEstado(str, enum.Enum):
     OFFLINE = "offline"
 
 
-class NodoTipo(str, enum.Enum):
+class NodoTipo(enum.StrEnum):
     MIKROTIK = "mikrotik"
     OLT = "olt"
     MIXTO = "mixto"

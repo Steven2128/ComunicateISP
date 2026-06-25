@@ -8,7 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.models.base import Base
 
 
-class UsuarioRol(str, enum.Enum):
+class UsuarioRol(enum.StrEnum):
     SUPERADMIN = "superadmin"
     ADMIN = "admin"
     OPERADOR = "operador"

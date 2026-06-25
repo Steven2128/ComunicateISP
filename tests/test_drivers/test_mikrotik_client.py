@@ -10,7 +10,6 @@ no requieran un router RouterOS real.  Se verifica:
   - Invocar _request() fuera del context manager lanza AssertionError.
 """
 
-import json
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import httpx
@@ -18,7 +17,6 @@ import pytest
 
 from app.core.exceptions import MikroTikAPIError
 from app.drivers.mikrotik.client import MikroTikCredentials, MikroTikRestClient
-
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 

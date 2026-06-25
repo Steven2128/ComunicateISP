@@ -4,16 +4,17 @@ from collections.abc import AsyncGenerator
 
 import pytest
 import pytest_asyncio
+import sqlalchemy as sa
 from cryptography.fernet import Fernet
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-import sqlalchemy as sa
 
 # ── Env vars BEFORE importing app modules so Settings() picks them up ─────────
 os.environ.setdefault("FERNET_KEY", Fernet.generate_key().decode())
+os.environ.setdefault("JWT_SECRET_KEY", "test-secret-key-32-bytes-minimum!")
 os.environ.setdefault(
     "DATABASE_URL",
-    "postgresql+asyncpg://postgres:123456789@localhost:5432/comunicateisp_test",
+    "postgresql+asyncpg://comunicateisp:changeme@localhost:5433/comunicateisp_test",
 )
 
 # ── App imports (after env vars are set) ──────────────────────────────────────

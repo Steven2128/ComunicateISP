@@ -1,5 +1,6 @@
 from app.drivers.olt.base import OLTConnectionConfig, OLTDriver
 
+
 # Importación diferida de drivers concretos para evitar cargar asyncssh
 # hasta que realmente se necesite instanciar un driver.
 def _get_driver_map() -> dict[str, type[OLTDriver]]:

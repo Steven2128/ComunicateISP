@@ -5,7 +5,7 @@ import sqlalchemy as sa
 from sqlalchemy.dialects.postgresql import INET
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base, TenantMixin, NodoTipo, nodo_tipo_enum
+from app.models.base import Base, NodoTipo, TenantMixin, nodo_tipo_enum
 
 
 class Nodo(TenantMixin, Base):

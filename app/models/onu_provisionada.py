@@ -5,7 +5,7 @@ import sqlalchemy as sa
 from sqlalchemy.dialects.postgresql import MACADDR
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base, TenantMixin, OnuEstado, onu_estado_enum
+from app.models.base import Base, OnuEstado, TenantMixin, onu_estado_enum
 
 
 class ONUProvisionada(TenantMixin, Base):

@@ -1,6 +1,6 @@
 import logging
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from typing import AsyncGenerator
 
 import structlog
 from fastapi import FastAPI, Request, status
@@ -10,7 +10,6 @@ from app.api.v1.router import api_v1_router
 from app.core.config import settings
 from app.core.exceptions import MikroTikAPIError, OLTDriverError, TenantAccessDenied
 from app.middleware.tenant import TenantLoggingMiddleware
-
 
 # ── Configuración de structlog ────────────────────────────────────────────────
 

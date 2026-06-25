@@ -1,3 +1,4 @@
+from typing import cast
 from uuid import UUID
 
 from fastapi import HTTPException, status
@@ -37,7 +38,7 @@ class NodoService:
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Nodo no encontrado",
             )
-        return nodo
+        return cast(Nodo, nodo)
 
     async def crear(self, data: NodoCreate) -> Nodo:
         dump = data.model_dump()

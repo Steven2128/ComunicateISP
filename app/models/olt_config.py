@@ -5,7 +5,7 @@ import sqlalchemy as sa
 from sqlalchemy.dialects.postgresql import INET
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base, TenantMixin, OltMarca, olt_marca_enum
+from app.models.base import Base, OltMarca, TenantMixin, olt_marca_enum
 
 
 class OLTConfig(TenantMixin, Base):

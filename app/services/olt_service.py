@@ -1,6 +1,7 @@
+from datetime import UTC
+from typing import cast
 from uuid import UUID
 
-import sqlalchemy as sa
 from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -45,7 +46,7 @@ class OLTService:
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Configuración OLT no encontrada",
             )
-        return config
+        return cast(OLTConfig, config)
 
     async def crear_config(self, data: OLTConfigCreate) -> OLTConfig:
         dump = data.model_dump()
@@ -179,12 +180,12 @@ class OLTService:
         async with OLTDriverFactory.create(config.marca.value, conn_config) as driver:
             await driver.desautorizar_onu(onu.frame, onu.slot, onu.pon_port, onu.onu_id)
 
-        from datetime import datetime, timezone
+        from datetime import datetime
         onu.estado = OnuEstado.DESAUTORIZADA
-        onu.desautorizado_en = datetime.now(timezone.utc)
+        onu.desautorizado_en = datetime.now(UTC)
         await self._db.flush()
         await self._db.refresh(onu)
-        return onu
+        return cast(ONUProvisionada, onu)
 
     async def listar_onus(self, olt_config_id: UUID) -> list[ONUProvisionada]:
         """Lista ONUs desde la base de datos (no consulta el equipo en vivo)."""

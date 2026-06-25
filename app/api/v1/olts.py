@@ -1,3 +1,4 @@
+from typing import Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, status
@@ -83,7 +84,7 @@ async def autorizar_onu(
     body: AutorizarONURequest,
     db: AsyncSession = Depends(get_db),
     empresa_id: UUID = Depends(get_empresa_id),
-    current_user: dict = Depends(get_current_user),
+    current_user: dict[str, Any] = Depends(get_current_user),
 ) -> ONUProvisionadaResponse:
     usuario = current_user.get("sub", "desconocido")
     return await OLTService(db, empresa_id).autorizar_onu(olt_id, body, usuario)  # type: ignore[return-value]
@@ -100,7 +101,7 @@ async def desautorizar_onu(
     onu_id: UUID,
     db: AsyncSession = Depends(get_db),
     empresa_id: UUID = Depends(get_empresa_id),
-    current_user: dict = Depends(get_current_user),
+    current_user: dict[str, Any] = Depends(get_current_user),
 ) -> ONUProvisionadaResponse:
     usuario = current_user.get("sub", "desconocido")
     return await OLTService(db, empresa_id).desautorizar_onu(onu_id, usuario)  # type: ignore[return-value]
@@ -132,7 +133,7 @@ async def listar_onus_descubiertas(
     olt_id: UUID,
     db: AsyncSession = Depends(get_db),
     empresa_id: UUID = Depends(get_empresa_id),
-) -> list[dict]:
+) -> list[dict[str, Any]]:
     onus = await OLTService(db, empresa_id).listar_onus_no_autorizadas(olt_id)
     return [
         {

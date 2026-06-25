@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
-from typing import Optional
+from dataclasses import dataclass
 
 from app.models.base import OnuEstado
 
@@ -14,7 +13,7 @@ class OLTConnectionConfig:
     username: str
     password: str          # ya descifrado con Fernet
     marca: str             # 'huawei' | 'zte' | 'fiberhome' | 'cdata'
-    enable_password: Optional[str] = None
+    enable_password: str | None = None
 
 
 @dataclass(frozen=True)
@@ -26,8 +25,8 @@ class AutorizarONUParams:
     pon_port: int
     perfil_linea: str
     perfil_servicio: str
-    vlan_id: Optional[int] = None
-    descripcion: Optional[str] = None
+    vlan_id: int | None = None
+    descripcion: str | None = None
 
 
 @dataclass
@@ -41,14 +40,14 @@ class ONUInfo:
     slot: int
     pon_port: int
     estado: OnuEstado
-    onu_id: Optional[int] = None
-    modelo: Optional[str] = None
-    mac_address: Optional[str] = None
-    rx_power_dbm: Optional[float] = None
-    tx_power_dbm: Optional[float] = None
-    temperatura_c: Optional[float] = None
-    distancia_km: Optional[float] = None
-    descripcion: Optional[str] = None
+    onu_id: int | None = None
+    modelo: str | None = None
+    mac_address: str | None = None
+    rx_power_dbm: float | None = None
+    tx_power_dbm: float | None = None
+    temperatura_c: float | None = None
+    distancia_km: float | None = None
+    descripcion: str | None = None
 
 
 class OLTDriver(ABC):
@@ -114,8 +113,8 @@ class OLTDriver(ABC):
     async def listar_onus(
         self,
         frame: int = 0,
-        slot: Optional[int] = None,
-        pon_port: Optional[int] = None,
+        slot: int | None = None,
+        pon_port: int | None = None,
     ) -> list[ONUInfo]:
         """
         Lista ONUs. Si slot/pon_port son None, lista todo el chasis.

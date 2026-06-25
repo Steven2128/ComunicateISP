@@ -1,4 +1,5 @@
 from collections.abc import AsyncGenerator
+from typing import Any
 from uuid import UUID
 
 from fastapi import Depends, HTTPException, status
@@ -13,7 +14,7 @@ _bearer = HTTPBearer()
 
 async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(_bearer),
-) -> dict:
+) -> dict[str, Any]:
     """
     Extrae y valida el JWT del header Authorization: Bearer <token>.
     Retorna el payload completo decodificado.
@@ -30,7 +31,7 @@ async def get_current_user(
 
 
 async def get_empresa_id(
-    current_user: dict = Depends(get_current_user),
+    current_user: dict[str, Any] = Depends(get_current_user),
 ) -> UUID:
     """
     Extrae empresa_id del payload JWT validado.
@@ -48,16 +49,16 @@ async def get_empresa_id(
         )
     try:
         return UUID(raw)
-    except ValueError:
+    except ValueError as err:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="empresa_id en el token no es un UUID válido",
-        )
+        ) from err
 
 
 async def require_superadmin(
-    current_user: dict = Depends(get_current_user),
-) -> dict:
+    current_user: dict[str, Any] = Depends(get_current_user),
+) -> dict[str, Any]:
     """
     Dependencia para endpoints exclusivos de superadmin.
     Lanza 403 si el rol del token no es 'superadmin'.

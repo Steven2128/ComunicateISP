@@ -1,3 +1,4 @@
+from typing import Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, status
@@ -19,7 +20,7 @@ async def listar_empresas(
     skip: int = 0,
     limit: int = 50,
     db: AsyncSession = Depends(get_db),
-    _: dict = Depends(require_superadmin),
+    _: dict[str, Any] = Depends(require_superadmin),
 ) -> list[EmpresaResponse]:
     return await EmpresaService(db).listar(skip=skip, limit=limit)  # type: ignore[return-value]
 
@@ -33,7 +34,7 @@ async def listar_empresas(
 async def crear_empresa(
     body: EmpresaCreate,
     db: AsyncSession = Depends(get_db),
-    _: dict = Depends(require_superadmin),
+    _: dict[str, Any] = Depends(require_superadmin),
 ) -> EmpresaResponse:
     return await EmpresaService(db).crear(body)  # type: ignore[return-value]
 
@@ -46,7 +47,7 @@ async def crear_empresa(
 async def obtener_empresa(
     empresa_id: UUID,
     db: AsyncSession = Depends(get_db),
-    _: dict = Depends(require_superadmin),
+    _: dict[str, Any] = Depends(require_superadmin),
 ) -> EmpresaResponse:
     return await EmpresaService(db).obtener(empresa_id)  # type: ignore[return-value]
 
@@ -60,7 +61,7 @@ async def actualizar_empresa(
     empresa_id: UUID,
     body: EmpresaUpdate,
     db: AsyncSession = Depends(get_db),
-    _: dict = Depends(require_superadmin),
+    _: dict[str, Any] = Depends(require_superadmin),
 ) -> EmpresaResponse:
     return await EmpresaService(db).actualizar(empresa_id, body)  # type: ignore[return-value]
 
@@ -73,6 +74,6 @@ async def actualizar_empresa(
 async def eliminar_empresa(
     empresa_id: UUID,
     db: AsyncSession = Depends(get_db),
-    _: dict = Depends(require_superadmin),
+    _: dict[str, Any] = Depends(require_superadmin),
 ) -> None:
     await EmpresaService(db).eliminar(empresa_id)

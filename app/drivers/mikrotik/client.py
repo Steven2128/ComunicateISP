@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, cast
 
 import httpx
 
@@ -82,7 +82,7 @@ class MikroTikRestClient:
         if comment:
             payload["comment"] = comment
 
-        return await self._request("PUT", "/ppp/secret", json=payload)
+        return cast("dict[str, Any]", await self._request("PUT", "/ppp/secret", json=payload))
 
     async def obtener_pppoe_secret(self, name: str) -> dict[str, Any] | None:
         """
@@ -92,7 +92,7 @@ class MikroTikRestClient:
         """
         results = await self._request("GET", "/ppp/secret", params={"name": name})
         if isinstance(results, list) and results:
-            return results[0]
+            return cast("dict[str, Any]", results[0])
         return None
 
     async def eliminar_pppoe_secret(self, secret_id: str) -> None:
@@ -136,7 +136,7 @@ class MikroTikRestClient:
         if comment:
             payload["comment"] = comment
 
-        return await self._request("PUT", "/queue/simple", json=payload)
+        return cast("dict[str, Any]", await self._request("PUT", "/queue/simple", json=payload))
 
     async def obtener_simple_queue(self, name: str) -> dict[str, Any] | None:
         """
@@ -145,7 +145,7 @@ class MikroTikRestClient:
         """
         results = await self._request("GET", "/queue/simple", params={"name": name})
         if isinstance(results, list) and results:
-            return results[0]
+            return cast("dict[str, Any]", results[0])
         return None
 
     async def eliminar_simple_queue(self, queue_id: str) -> None:

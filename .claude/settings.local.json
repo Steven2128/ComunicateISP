@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ruff check *)",
+      "Bash(pip show *)",
+      "Bash(pip install *)",
+      "Bash(python *)",
+      "Bash(docker-compose up *)",
+      "Bash(docker-compose exec *)",
+      "Bash(alembic upgrade *)",
+      "Bash(start uvicorn *)",
+      "Bash(curl -s http://localhost:8000/api/docs)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
